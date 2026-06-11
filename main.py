@@ -1,15 +1,16 @@
 import numpy as np
 import cv2
 
+DETECTION_SIZE = 1500 
 
 color_ranges = {
     "green": {
-        "lower": np.array([40, 52, 72], np.uint8),
-        "upper": np.array([80, 255, 255], np.uint8),
+        "lower": np.array([50, 52, 72], np.uint8),
+        "upper": np.array([70, 255, 255], np.uint8),
     },
     "red": {
-        "lower": np.array([160, 87, 111], np.uint8),
-        "upper": np.array([180, 255, 255], np.uint8),
+        "lower": np.array([150, 87, 111], np.uint8),
+        "upper": np.array([170, 255, 255], np.uint8),
     }
 }
 
@@ -34,7 +35,7 @@ while True:
     cont_g, hier_g = cv2.findContours(green_mask, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
     for p, c in enumerate(cont_g):
         a = cv2.contourArea(c)
-        if a > 200:
+        if a > DETECTION_SIZE:
             x, y, w, h = cv2.boundingRect(c)
             frame = cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 255, 0), 2)
             cv2.putText(frame, "Green Colour", (x,y), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0,255,0))
@@ -42,7 +43,7 @@ while True:
     cont_r, hier_r = cv2.findContours(red_mask, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
     for p, c in enumerate(cont_r):
         a = cv2.contourArea(c)
-        if a > 200:
+        if a > DETECTION_SIZE:
             x, y, w, h = cv2.boundingRect(c)
             frame = cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 0, 255), 2)
             cv2.putText(frame, "Red Colour", (x,y), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0,0,255))
